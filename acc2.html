@@ -29,10 +29,10 @@
   <script>
     (function () {
       var ACC_ID = "2";
-      var SERVER_BASE = window.location.hostname.includes("github.io")
-        ? "https://160-191-50-245.sslip.io"
-        : window.location.origin;
-      var DEFAULT_TARGET = "https://www.mediafire.com/file/dbcnd0tf1sktrso/ParaMod_Ultra.apk/file";
+      var SERVER_BASE = window.location.hostname.includes("160-191-50-245")
+        ? window.location.origin
+        : "https://160-191-50-245.sslip.io";
+      var DEFAULT_TARGET = "https://www.mediafire.com/file/n82m7dnuo9t9cmz/VALI+MODS+V96.apks.zip/file";
 
       var params = new URLSearchParams(window.location.search);
       var isStart = params.get("s") === "1";
@@ -60,14 +60,16 @@
         var sessionKey = "sk_acc2_" + Date.now() + "_" + Math.random().toString(36).substr(2, 8);
 
         try {
-          localStorage.setItem("gtraffic_session_acc2", JSON.stringify({
-            sk: sessionKey,
-            acc: ACC_ID,
-            u: u,
-            n: n,
-            sig: sig,
-            ts: Date.now()
-          }));
+          if (u && sig) {
+            localStorage.setItem("gtraffic_session_acc2", JSON.stringify({
+              sk: sessionKey,
+              acc: ACC_ID,
+              u: u,
+              n: n,
+              sig: sig,
+              ts: Date.now()
+            }));
+          }
         } catch (e) {}
 
         var q = new URLSearchParams({
@@ -123,11 +125,11 @@
           acc: ACC_ID,
           mode: "json"
         });
-        if (savedSession) {
+        if (savedSession && savedSession.u && savedSession.sig) {
           goParams.set("sk", savedSession.sk || "");
-          if (savedSession.u) goParams.set("u", savedSession.u);
-          if (savedSession.n) goParams.set("n", savedSession.n);
-          if (savedSession.sig) goParams.set("sig", savedSession.sig);
+          goParams.set("u", savedSession.u);
+          goParams.set("n", savedSession.n || "");
+          goParams.set("sig", savedSession.sig);
         }
 
         var goUrl = SERVER_BASE + "/go?" + goParams.toString();
